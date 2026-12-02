@@ -1,10 +1,14 @@
+
 {
   "scripts": {
-    "dev": "node express.js"
+    "dev": "node express.js",
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
     "express": "^5.3.0",
     "mongoose": "^9.12.1"
   }
 }
+
