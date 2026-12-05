@@ -1,14 +1,15 @@
 const express = require("express");
 const noteModel = require("./model/notes.model");
-const cors = require("cors")
-const path = require("path")
+const cors = require("cors");
+const path = require("path");
 
 const app = express();
+
 app.use(express.json());
-app.use(cors())
+app.use(cors());
 
-
-/* GET API
+// GET API
+/*
 app.get("/notes", (req, res) => {
     res.send("get the notes successfully");
 });
@@ -40,46 +41,35 @@ app.put("/notes/:id", (req, res) => {
 });
 */
 
-
-
-
-
-//connection of rest api nd mongodb
-// create operation
-
+// GET all notes
 app.get("/notes", async (req, res) => {
     const notes = await noteModel.find();
 
     res.status(200).json(notes);
 });
 
+// Create a note
+app.post("/notes", async (req, res) => {
+    const { title, description } = req.body;
 
-app.post("/notes" , async (req,res)=>{
-   const{title,description} = req.body;
+    const note = await noteModel.create({
+        title,
+        description
+    });
 
-   const note =  await noteModel.create({
-      title,
-      description
-   })
-   res.status(201).json(note);
-})
+    res.status(201).json(note);
+});
 
-//delete operation 
+// Delete a note
 app.delete("/notes/:id", async (req, res) => {
-  const id = req.params.id
+    const id = req.params.id;
 
-  await noteModel.findByIdAndDelete(id)
+    await noteModel.findByIdAndDelete(id);
 
-  res.status(200).json({
-    message: "Note deleted successfully"
-  })
-})
-
-//another API
-app.use("*name" , (req,res)=>{
-    res.sendFile(path.join(__dirname, ".." ,"/public/index.html"))
-})
-
+    res.status(200).json({
+        message: "Note deleted successfully"
+    });
+});
 
 // Serve frontend static files
 app.use(express.static(path.join(__dirname, "../public")));
@@ -89,5 +79,4 @@ app.get("/{*splat}", (req, res) => {
     res.sendFile(path.join(__dirname, "../public/index.html"));
 });
 
-module.exports = app;
 module.exports = app;
