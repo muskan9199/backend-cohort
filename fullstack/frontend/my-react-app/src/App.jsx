@@ -21,41 +21,40 @@ function App() {
     }
   ]);
 
-  function fetchNotes() {
-    axios.get("http://localhost:3000/notes")
-      .then((res) => {
-        setnotes(res.data)
-      })
-  }
 
-  useEffect(() => {
+function fetchNotes() {
+  axios.get("https://backend-cohort-fp6o.onrender.com/notes")
+    .then((res) => {
+      setnotes(res.data)
+    })
+}
+
+function handleSubmit(e) {
+  e.preventDefault()
+
+  const { title, description } = e.target.elements
+  console.log(title.value, description.value)
+
+  axios.post("https://backend-cohort-fp6o.onrender.com/notes", {
+    title: title.value,
+    description: description.value
+  })
+  .then(res => {
+    console.log(res.data)
     fetchNotes()
-  }, []);
-
- //to show notes on screen that user when will put details in form 
-function handleSubmit(e){
-   e.preventDefault()
-
-  const {title, description} = e.target.elements
-  console.log(title.value,description.value)
-
-axios.post("http://localhost:3000/notes", {
-   title: title.value,
-   description: description.value
-})
-.then(res => {
-  console.log(res.data)
-  fetchNotes()
-})
+  })
 }
 
 function handleDeleteNote(noteId) {
-  axios.delete("http://localhost:3000/notes/" + noteId)
+  axios.delete("https://backend-cohort-fp6o.onrender.com/notes/" + noteId)
     .then(res => {
       console.log(res.data)
       fetchNotes()
     })
 }
+
+
+
 
   return (
     <>
